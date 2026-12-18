@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="An educational browser simulation of privacy-preserving cross-border AML blacklist verification." />
+    <title>Cross-Border AML Verification | Concept Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Proofline home">
+          <span class="brand-mark">P</span><span>PROOFLINE<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-meta"><span class="live-dot"></span> BROWSER-ONLY SIMULATION <span class="divider">/</span> v0.1</div>
+        <a class="github-link" href="README.md#quick-start">PORTFOLIO DEMO <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">CONCEPT PROTOTYPE · AML/CFT · ZERO-KNOWLEDGE PROOFS</p>
+            <h1>Verify the match.<br /><span>Keep the identity private.</span></h1>
+            <p class="hero-intro">A hands-on simulation of how two financial institutions could check blacklist membership across borders using local data, Merkle commitments, and a zero-knowledge proof interface.</p>
+            <div class="hero-tags"><span>Fictional data only</span><span>No server</span><span>SHA-256 Merkle demo</span></div>
+          </div>
+          <aside class="hero-status">
+            <div class="status-icon">◈</div>
+            <p class="status-label">DEMO MODE</p>
+            <strong>Conceptual flow</strong>
+            <p>This prototype demonstrates the workflow. Its “ZKP” adapter is simulated and is not a cryptographic proof.</p>
+            <a href="README.md#scope-and-limitations">Read scope and limitations <span>→</span></a>
+          </aside>
+        </section>
+
+        <section class="flow-panel panel" aria-labelledby="flow-title">
+          <div class="section-head">
+            <div><p class="eyebrow">SYSTEM OVERVIEW</p><h2 id="flow-title">A private check across institutions</h2></div>
+          <span class="pill pill-blue"><span class="live-dot"></span> LOCAL SIMULATION</span>
+          </div>
+          <div class="flow">
+            <article class="flow-node">
+              <div class="node-top"><span class="node-number">01</span><span class="node-icon">▦</span></div>
+              <p class="node-kicker">QUERYING INSTITUTION</p><h3>Bank A</h3><p>Holds the customer record and starts a check.</p>
+              <div class="node-foot"><span class="dot dot-green"></span> Raw identifier stays local</div>
+            </article>
+            <div class="flow-arrow"><span>ROOT REF</span><b>→</b></div>
+            <article class="flow-node registry-node">
+              <div class="node-top"><span class="node-number">02</span><span class="node-icon">⛓</span></div>
+              <p class="node-kicker">DEMO REGISTRY</p><h3>Root reference</h3><p>Displays sample roots held in this browser session.</p>
+              <div class="node-foot"><span class="dot dot-blue"></span> No chain or remote service</div>
+            </article>
+            <div class="flow-arrow"><span>PROOF REQUEST</span><b>→</b></div>
+            <article class="flow-node">
+              <div class="node-top"><span class="node-number">03</span><span class="node-icon">▤</span></div>
+              <p class="node-kicker">TARGET INSTITUTION</p><h3>Bank B</h3><p>Maintains a separate local blacklist and tree.</p>
+              <div class="node-foot"><span class="dot dot-violet"></span> Sample list in this browser</div>
+            </article>
+          </div>
+          <div class="flow-outcome"><span class="outcome-lock">⌑</span><span>Mock verifier returns a demo result</span><b> MATCHED <i>/</i> NOT MATCHED</b></div>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="panel query-panel" aria-labelledby="query-title">
+            <div class="section-head compact-head">
+              <div><p class="eyebrow">RUN A SIMULATION</p><h2 id="query-title">Check a customer</h2></div>
+              <span class="pill pill-green">● READY</span>
+            </div>
+            <div class="query-form">
+              <label for="querying-bank">Querying institution</label>
+              <div class="select-wrap"><select id="querying-bank"><option value="bankA">Bank A · Indonesia</option><option value="bankC">Bank C · Malaysia</option></select><span>⌄</span></div>
+              <label for="target-bank">Check against</label>
+              <div class="select-wrap"><select id="target-bank"><option value="bankB">Bank B · Singapore</option><option value="bankC">Bank C · Malaysia</option></select><span>⌄</span></div>
+              <label for="customer-id">Customer identifier <span class="label-note">demo value</span></label>
+              <div class="input-wrap"><span class="input-icon">⌕</span><input id="customer-id" type="text" value="CUS-SG-2048" autocomplete="off" spellcheck="false" /><button id="clear-id" class="clear-button" type="button" aria-label="Clear identifier">×</button></div>
+              <div class="sample-row"><span>TRY A SAMPLE</span><button type="button" class="sample-chip" data-id="CUS-SG-2048">Matched</button><button type="button" class="sample-chip" data-id="CUS-SG-3017">Not matched</button></div>
+              <button id="run-check" class="primary-button" type="button"><span>Run privacy check</span><b>→</b></button>
+              <p class="form-footnote"><span>ⓘ</span> Inputs are fictional and processed in this browser tab only.</p>
+            </div>
+            <div class="root-card">
+              <div class="root-card-head"><span>MERKLE COMMITMENT · BANK B</span><button id="refresh-root" type="button" title="Rebuild the demo root">↻</button></div>
+              <code id="root-value">Computing Merkle root…</code>
+              <div class="root-card-foot"><span><i class="dot dot-green"></i> Updated for this demo</span><span id="leaf-count">0 entries</span></div>
+            </div>
+          </section>
+
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <div class="section-head compact-head">
+              <div><p class="eyebrow">VERIFICATION TRACE</p><h2 id="result-title">What happens next</h2></div>
+              <span class="pill pill-muted" id="trace-state">AWAITING QUERY</span>
+            </div>
+            <div class="trace-list" id="trace-list">
+              <article class="trace-step" data-step="1"><span class="trace-index">01</span><div><strong>Hash identifier locally</strong><p>Bank A derives a SHA-256 leaf in the browser.</p></div><span class="trace-status">WAITING</span></article>
+              <article class="trace-step" data-step="2"><span class="trace-index">02</span><div><strong>Build membership witness</strong><p>Demonstration computes a Merkle authentication path.</p></div><span class="trace-status">WAITING</span></article>
+              <article class="trace-step" data-step="3"><span class="trace-index">03</span><div><strong>Pass through ZKP adapter</strong><p>A mock proof envelope stands in for a real SNARK.</p></div><span class="trace-status">WAITING</span></article>
+              <article class="trace-step" data-step="4"><span class="trace-index">04</span><div><strong>Verify and record result</strong><p>Only a demo event is added to the local activity log.</p></div><span class="trace-status">WAITING</span></article>
+            </div>
+            <div class="result-summary" id="result-summary" aria-live="polite">
+              <div class="empty-symbol">◎</div><div><strong>No check run yet</strong><p>Choose a sample identifier, then run the simulation.</p></div>
+            </div>
+            <div class="proof-box" id="proof-box" hidden>
+              <div class="proof-head"><span>MOCK PROOF ENVELOPE</span><span class="pill pill-amber">NOT A REAL ZKP</span></div>
+              <code id="proof-value"></code>
+              <p>This token is illustrative only. It does not prove anything cryptographically and must not be used for compliance decisions.</p>
+            </div>
+            <div class="witness-box" id="witness-box" hidden>
+              <div class="witness-head"><span>COMPUTED MERKLE WITNESS</span><span class="pill pill-blue">BROWSER DEMO</span></div>
+              <p id="witness-note"></p>
+              <pre id="witness-value"></pre>
+            </div>
+          </section>
+        </section>
+
+        <section class="lower-grid">
+          <section class="panel registry-panel" aria-labelledby="registry-title">
+            <div class="section-head compact-head"><div><p class="eyebrow">LOCAL DEMO DATA</p><h2 id="registry-title">Participant registry</h2></div><span class="pill pill-muted">NOT SHARED</span></div>
+            <p class="section-description">Each sample bank’s identifiers stay in the browser. The root shown above represents Bank B’s current list.</p>
+            <div class="bank-list" id="bank-list"></div>
+            <div class="registry-controls"><label for="new-entry">Add a fictional entry to Bank B</label><div class="add-row"><input id="new-entry" type="text" placeholder="e.g. CUS-SG-7788" /><button id="add-entry" type="button">Add entry</button></div><p>Rebuilding the list changes Bank B’s root. Entries are discarded when this page reloads.</p></div>
+          </section>
+          <section class="panel activity-panel" aria-labelledby="activity-title">
+            <div class="section-head compact-head"><div><p class="eyebrow">AUDIT TRAIL PREVIEW</p><h2 id="activity-title">Recent activity</h2></div><button id="clear-activity" class="text-button" type="button">CLEAR</button></div>
+            <div id="activity-list" class="activity-list"><div class="activity-empty">No verification events yet.</div></div>
+            <div class="audit-note"><span>◈</span><p>Real deployment would anchor a non-identifying verification event on a permissioned or public ledger. This demo stores events in memory only.</p></div>
+          </section>
+        </section>
+
+        <section class="notice-grid">
+          <article class="notice notice-blue"><span class="notice-icon">01</span><div><strong>What is implemented</strong><p>SHA-256 hashing, Merkle root generation, and membership-path verification run in the browser with the Web Crypto API.</p></div></article>
+          <article class="notice notice-amber"><span class="notice-icon">02</span><div><strong>What is simulated</strong><p>The ZKP prover, verifier contract, network, legal compliance, and audit ledger are placeholders for a future implementation.</p></div></article>
+          <article class="notice notice-red"><span class="notice-icon">03</span><div><strong>Privacy caveat</strong><p>A Merkle path and hashed identifier are not zero knowledge. Hashing identifiers can still expose them to guessing attacks.</p></div></article>
+        </section>
+      </main>
+      <footer><span>PROOFLINE · CONCEPT PROTOTYPE</span><span>Inspired by the accompanying AML/CFT ZKP paper · For education only</span><a href="ARCHITECTURE.md">ARCHITECTURE NOTES ↗</a></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
