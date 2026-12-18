@@ -4,6 +4,8 @@ An educational, browser-only prototype showing the main stages of a cross-border
 
 > **Scope:** This is a portfolio and learning demo, not a real zero-knowledge proof system, blockchain application, AML screening product, or legal-compliance solution. It uses fictional identifiers and performs no network requests to financial institutions.
 
+[Open the interactive demo](https://fatikho.github.io/zkp-aml-demo/) · [Architecture notes](ARCHITECTURE.md)
+
 ## Preview
 
 The interface walks through a conceptual flow:
